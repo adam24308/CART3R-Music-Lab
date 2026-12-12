@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909"><title>CART3R Music Lab</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">C</span><div><b>CART3R</b><small>MUSIC LAB</small></div></div><span class="status"><i></i> AUDIO ENGINE READY</span></header>
+<main>
+  <section class="hero"><p class="eyebrow">YOUR MUSIC WORKSTATION</p><h1>Find your sound.<br><em>Shape the mix.</em></h1><p class="sub">A personal music library with playback, a 5-band equalizer and a two-deck DJ mixer.</p></section>
+  <section class="library panel">
+    <div class="section-head"><div><p class="eyebrow">LIBRARY</p><h2>Discover tracks</h2></div><span id="track-count" class="muted">0 TRACKS</span></div>
+    <div class="search"><span>⌕</span><input id="search" placeholder="Search title, artist or album…" autocomplete="off"><button id="search-btn">SEARCH</button></div>
+    <div id="tracks" class="tracks"><p class="muted">Loading your library…</p></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">AUDIO PROCESSING</p><h2>Equalizer</h2></div><button class="ghost" id="eq-reset">RESET EQ</button></div>
+    <p class="muted">Adjust the active deck's five-band equalizer.</p>
+    <div id="eq" class="eq"></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">PERFORMANCE</p><h2>DJ mixer</h2></div><span class="pill">2 DECKS</span></div>
+    <div class="decks">
+      <div class="deck"><div class="deck-top"><b>DECK A</b><span id="a-state">EMPTY</span></div><div id="a-title" class="deck-title">No track loaded</div><audio id="audio-a" preload="metadata"></audio><div class="deck-controls"><button id="a-play" class="play">▶ PLAY</button><button id="a-stop" class="ghost">STOP</button></div><label>Volume <input id="a-volume" type="range" min="0" max="1" step=".01" value=".85"></label></div>
+      <div class="deck"><div class="deck-top"><b>DECK B</b><span id="b-state">EMPTY</span></div><div id="b-title" class="deck-title">No track loaded</div><audio id="audio-b" preload="metadata"></audio><div class="deck-controls"><button id="b-play" class="play">▶ PLAY</button><button id="b-stop" class="ghost">STOP</button></div><label>Volume <input id="b-volume" type="range" min="0" max="1" step=".01" value=".85"></label></div>
+    </div>
+    <div class="crossfader"><div class="fader-label"><span>DECK A</span><b>CROSSFADER</b><span>DECK B</span></div><input id="crossfade" type="range" min="0" max="1" step=".01" value=".5"></div>
+    <p class="muted tiny">Tip: load tracks from the library into either deck, then blend between them.</p>
+  </section>
+</main>
+<footer><span>CART3R MUSIC LAB</span><span>Only upload, stream or download audio you are authorized to use.</span></footer>
+<script src="/static/app.js"></script>
+</body></html>
