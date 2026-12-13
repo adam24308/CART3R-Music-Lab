@@ -38,9 +38,10 @@ jobs:
       - name: Show Gradle tasks
         run: gradle --no-daemon -p android tasks --all
 
-      - name: Build APK
+      -       - name: Build APK
+        env:
+          CART3R_WEB_URL: https://cart3r-music-lab.onrender.com
         run: gradle --no-daemon -p android :app:assembleDebug
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
