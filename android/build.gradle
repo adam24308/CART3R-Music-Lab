@@ -1,8 +1,3 @@
 plugins {
-    id 'com.android.application'
+    id 'com.android.application' version '8.7.3' apply false
 }
-
-def cart3rWebUrl = providers.gradleProperty("CART3R_WEB_URL")
-        .orElse(providers.environmentVariable("CART3R_WEB_URL"))
-        .orElse("https://example.com")
-        .get()
