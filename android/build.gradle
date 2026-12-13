@@ -1,0 +1,26 @@
+plugins {
+    id 'com.android.application'
+}
+
+def cart3rWebUrl = providers.gradleProperty("CART3R_WEB_URL")
+        .orElse(providers.environmentVariable("CART3R_WEB_URL"))
+        .orElse("https://example.com")
+        .get()
+
+android {
+    namespace 'com.cart3r.musiclab'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.cart3r.musiclab'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'CART3R_WEB_URL', '"' + cart3rWebUrl.replace('"', '\\"') + '"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
